@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnose — ElectroFault AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-brand">
+    <span class="nav-icon">⚡</span>
+    <span class="nav-title">ElectroFault <span class="accent">AI</span></span>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="diagnose.html" class="active">Diagnose</a></li>
+    <li><a href="chat.html">AI Chat</a></li>
+    <li><a href="history.html">History</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="page-header">
+  <h1>⚙ Fault Diagnosis Tool</h1>
+  <p>Select your device, describe symptoms, enter readings — get an AI-powered diagnosis</p>
+</div>
+
+<div class="diagnose-layout">
+  <div class="diagnose-form">
+    <h2>// Device & Symptoms</h2>
+
+    <div class="form-grid">
+      <div class="form-group full">
+        <label class="form-label">Device Category</label>
+        <select id="deviceCategory" onchange="updateSymptoms()">
+          <option value="">— Select device type —</option>
+          <option value="motor">AC/DC Motor</option>
+          <option value="transformer">Transformer</option>
+          <option value="generator">Generator</option>
+          <option value="appliance">Home Appliance</option>
+          <option value="industrial">Industrial Equipment</option>
+          <option value="wiring">Wiring & Circuits</option>
+        </select>
+      </div>
+
+      <div class="form-group full" id="applianceTypeGroup" style="display:none;">
+        <label class="form-label">Appliance Type</label>
+        <select id="applianceType">
+          <option value="">— Select appliance —</option>
+          <option value="refrigerator">Refrigerator / Freezer</option>
+          <option value="washing_machine">Washing Machine</option>
+          <option value="ac">Air Conditioner</option>
+          <option value="fan">Fan / Ceiling Fan</option>
+          <option value="microwave">Microwave Oven</option>
+          <option value="iron">Electric Iron</option>
+          <option value="water_heater">Water Heater</option>
+          <option value="blender">Blender / Mixer</option>
+          <option value="tv">Television / Electronics</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Make / Model (optional)</label>
+        <input type="text" id="modelName" placeholder="e.g. Siemens 1LA7, Samsung WM...">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Age of device</label>
+        <select id="deviceAge">
+          <option value="">Unknown</option>
+          <option value="new">Less than 1 year</option>
+          <option value="medium">1–5 years</option>
+          <option value="old">5–10 years</option>
+          <option value="very_old">Over 10 years</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="section-sep">// Observed Symptoms</div>
+    <div class="symptom-grid" id="symptomGrid">
+      <div style="color:var(--text2); font-size:0.88rem; padding:1rem 0;">Select a device category above to see relevant symptoms.</div>
+    </div>
+
+    <div class="section-sep">// Sensor Measurements (optional)</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="form-label">Voltage (V)</label>
+        <input type="number" id="voltage" placeholder="e.g. 220">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Current (A)</label>
+        <input type="number" id="current" placeholder="e.g. 5.2">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Temperature (°C)</label>
+        <input type="number" id="temperature" placeholder="e.g. 85">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Frequency (Hz)</label>
+        <input type="number" id="frequency" placeholder="e.g. 50">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Resistance (Ω)</label>
+        <input type="number" id="resistance" placeholder="e.g. 2.5">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Power (W / kW)</label>
+        <input type="number" id="power" placeholder="e.g. 1500">
+      </div>
+    </div>
+
+    <div class="section-sep">// Additional Context</div>
+    <div class="form-group">
+      <label class="form-label">Describe the problem in your own words</label>
+      <textarea id="problemDesc" placeholder="e.g. The motor makes a humming noise when it starts and trips the breaker after 5 minutes of operation..."></textarea>
+    </div>
+
+    <button class="analyze-btn" id="analyzeBtn" onclick="runDiagnosis()">
+      ⚡ Analyze & Diagnose
+    </button>
+  </div>
+
+  <div class="result-panel" id="resultPanel">
+    <h2>// Diagnosis Result</h2>
+    <div class="result-placeholder" id="resultPlaceholder">
+      <div class="icon">🔍</div>
+      <p>Fill in the form and click<br><strong style="color:var(--accent)">Analyze & Diagnose</strong><br>to get your AI-powered result.</p>
+    </div>
+    <div class="loading-state" id="loadingState" style="display:none;">
+      <div class="spinner"></div>
+      <p style="color:var(--text2);font-size:0.88rem;">AI is analyzing your symptoms...</p>
+    </div>
+    <div class="result-content" id="resultContent"></div>
+  </div>
+</div>
+
+<script src="/js/main.js"></script>
+<script src="/js/diagnose.js"></script>
+</body>
+</html>

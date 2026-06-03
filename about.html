@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — ElectroFault AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-brand">
+    <span class="nav-icon">⚡</span>
+    <span class="nav-title">ElectroFault <span class="accent">AI</span></span>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="diagnose.html">Diagnose</a></li>
+    <li><a href="chat.html">AI Chat</a></li>
+    <li><a href="history.html">History</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="page-header">
+  <h1>ℹ About ElectroFault AI</h1>
+  <p>An AI-powered electrical machine fault diagnosis system</p>
+</div>
+
+<div class="about-layout">
+  <div class="about-section">
+    <h2>// Project Overview</h2>
+    <p>ElectroFault AI is a final year engineering project designed to help electricians, engineers, students, and technicians quickly identify faults in electrical machines, appliances, and circuits. By combining a structured symptom-based expert system with a live AI chat engine, users can get both a guided diagnosis and a conversational assistant in one tool.</p>
+    <p>The system covers motors, transformers, generators, home appliances, industrial equipment, and wiring faults — providing root cause analysis and step-by-step fix instructions for each identified fault.</p>
+  </div>
+
+  <div class="about-section">
+    <h2>// Key Features</h2>
+    <ul class="feature-list">
+      <li>AI-powered chat assistant for conversational electrical fault diagnosis</li>
+      <li>Structured symptom-based diagnosis tool with 50+ fault patterns</li>
+      <li>Support for AC/DC motors, transformers, generators, and appliances</li>
+      <li>Sensor measurement input (voltage, current, temperature, frequency)</li>
+      <li>Confidence scoring for each diagnosis</li>
+      <li>Step-by-step repair instructions for every identified fault</li>
+      <li>Safety warnings and isolation procedures</li>
+      <li>Diagnosis history with local storage</li>
+      <li>Mobile-responsive design</li>
+      <li>Works offline after first load (no server required)</li>
+    </ul>
+  </div>
+
+  <div class="about-section">
+    <h2>// Fault Categories Covered</h2>
+    <ul class="feature-list">
+      <li>Motor faults — overheating, bearing failure, winding short/open, starting failure, vibration</li>
+      <li>Transformer faults — insulation breakdown, overloading, oil leaks, core saturation, winding damage</li>
+      <li>Generator faults — voltage regulation failure, AVR faults, excitation loss, brush wear</li>
+      <li>Appliance faults — compressor failure, heating element, control board, door seal, pump motor</li>
+      <li>Wiring faults — short circuit, open circuit, earth leakage, insulation resistance failure</li>
+      <li>Industrial faults — overload, phase imbalance, power factor issues, harmonic distortion</li>
+    </ul>
+  </div>
+
+  <div class="about-section">
+    <h2>// Technology Stack</h2>
+    <div class="tech-badges">
+      <span class="tech-badge">HTML5</span>
+      <span class="tech-badge">CSS3</span>
+      <span class="tech-badge">Vanilla JavaScript</span>
+      <span class="tech-badge">Claude AI API</span>
+      <span class="tech-badge">LocalStorage</span>
+      <span class="tech-badge">Netlify</span>
+      <span class="tech-badge">Responsive Design</span>
+      <span class="tech-badge">Expert System Logic</span>
+    </div>
+    <p style="margin-top:1rem;">The AI chat is powered by the Anthropic Claude API, which provides expert-level reasoning about electrical engineering problems. The structured diagnosis tool uses a built-in expert system with fault rules derived from IEC and IEEE standards for electrical machine maintenance.</p>
+  </div>
+
+  <div class="about-section">
+    <h2>// How to Use</h2>
+    <ul class="feature-list">
+      <li><strong style="color:var(--text)">Diagnose page:</strong> select device type, tick observed symptoms, enter sensor readings, click Analyze.</li>
+      <li><strong style="color:var(--text)">AI Chat:</strong> describe your problem in plain language — the AI asks follow-up questions and provides a detailed diagnosis.</li>
+      <li><strong style="color:var(--text)">History:</strong> all past diagnoses are saved automatically in your browser.</li>
+      <li><strong style="color:var(--text)">Quick prompts:</strong> use the preset buttons on the chat page for common fault scenarios.</li>
+    </ul>
+  </div>
+
+  <div class="about-section">
+    <h2>// Safety Disclaimer</h2>
+    <p style="color:var(--warn); background:rgba(255,179,71,0.07); border:1px solid rgba(255,179,71,0.25); border-radius:8px; padding:1rem; font-size:0.88rem; line-height:1.7;">
+      ⚠ This tool is for educational and diagnostic guidance purposes only. Always isolate electrical equipment from the power supply before performing any maintenance or repairs. High-voltage work should only be carried out by qualified and licensed electricians. The developers accept no liability for damage or injury resulting from actions taken based on this tool's output.
+    </p>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <p>⚡ ElectroFault AI — Final Year Project &nbsp;|&nbsp; Built with AI-powered diagnostics</p>
+  </div>
+</footer>
+
+<script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Chat — ElectroFault AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-brand">
+    <span class="nav-icon">⚡</span>
+    <span class="nav-title">ElectroFault <span class="accent">AI</span></span>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="diagnose.html">Diagnose</a></li>
+    <li><a href="chat.html" class="active">AI Chat</a></li>
+    <li><a href="history.html">History</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="chat-layout">
+  <div class="chat-header">
+    <div class="chat-avatar">⚡</div>
+    <div class="chat-info">
+      <h3>ElectroFault AI Assistant</h3>
+      <p>● Online — Electrical diagnostics specialist</p>
+    </div>
+  </div>
+
+  <div class="quick-prompts">
+    <button class="quick-btn" onclick="sendQuick('My motor is overheating. What could be wrong?')">Motor overheating</button>
+    <button class="quick-btn" onclick="sendQuick('My transformer is making a loud humming noise')">Transformer humming</button>
+    <button class="quick-btn" onclick="sendQuick('My refrigerator stopped cooling but the fan is running')">Fridge not cooling</button>
+    <button class="quick-btn" onclick="sendQuick('Circuit breaker keeps tripping in my house')">Breaker tripping</button>
+    <button class="quick-btn" onclick="sendQuick('My generator is producing low voltage output')">Generator low voltage</button>
+    <button class="quick-btn" onclick="sendQuick('Washing machine is vibrating excessively')">Washer vibrating</button>
+  </div>
+
+  <div class="chat-messages" id="chatMessages">
+    <div class="msg ai">
+      <div class="msg-avatar">⚡</div>
+      <div class="msg-bubble">
+        Hello! I'm the <strong>ElectroFault AI</strong> diagnostic assistant. I specialize in identifying and solving problems with:<br><br>
+        ⚙ <strong>Motors</strong> (AC/DC, induction, synchronous)<br>
+        🔌 <strong>Transformers</strong> (power & distribution)<br>
+        ⚡ <strong>Generators</strong> (AC/DC)<br>
+        🏠 <strong>Home Appliances</strong> (fridges, washers, ACs...)<br>
+        🏭 <strong>Industrial Equipment</strong><br>
+        🔋 <strong>Wiring & Circuits</strong><br><br>
+        Describe your fault or problem and I'll diagnose it and suggest the best fix. What's the issue?
+      </div>
+    </div>
+  </div>
+
+  <div class="chat-input-row">
+    <textarea class="chat-input" id="chatInput" placeholder="Describe your electrical problem..." rows="1" onkeydown="handleKey(event)"></textarea>
+    <button class="send-btn" id="sendBtn" onclick="sendMessage()" aria-label="Send message">➤</button>
+  </div>
+</div>
+
+<script src="/js/main.js"></script>
+<script src="/js/chat.js"></script>
+</body>
+</html>

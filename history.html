@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>History — ElectroFault AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-brand">
+    <span class="nav-icon">⚡</span>
+    <span class="nav-title">ElectroFault <span class="accent">AI</span></span>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="diagnose.html">Diagnose</a></li>
+    <li><a href="chat.html">AI Chat</a></li>
+    <li><a href="history.html" class="active">History</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="page-header">
+  <h1>📋 Diagnosis History</h1>
+  <p>All past fault analyses saved in this browser session</p>
+</div>
+
+<div class="history-layout">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+    <span id="historyCount" style="font-size:0.85rem; color:var(--text2);">Loading...</span>
+    <button class="btn btn-outline" style="font-size:0.82rem; padding:0.45rem 1rem;" onclick="clearHistory()">Clear All</button>
+  </div>
+
+  <div class="history-list" id="historyList">
+  </div>
+
+  <div id="historyModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7); z-index:200; align-items:center; justify-content:center; padding:1rem;">
+    <div style="background:var(--bg2); border:1px solid var(--border2); border-radius:var(--radius-lg); padding:2rem; max-width:600px; width:100%; max-height:80vh; overflow-y:auto; position:relative;">
+      <button onclick="closeModal()" style="position:absolute;top:1rem;right:1rem;background:none;border:none;color:var(--text2);font-size:1.3rem;cursor:pointer;">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+</div>
+
+<script src="/js/main.js"></script>
+<script src="/js/history.js"></script>
+</body>
+</html>

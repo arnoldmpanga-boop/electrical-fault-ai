@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ElectroFault AI — Electrical Machine Diagnostic System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-brand">
+    <span class="nav-icon">⚡</span>
+    <span class="nav-title">ElectroFault <span class="accent">AI</span></span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="diagnose.html">Diagnose</a></li>
+    <li><a href="chat.html">AI Chat</a></li>
+    <li><a href="history.html">History</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">AI-Powered Diagnostics</div>
+    <h1>Detect. Diagnose.<br><span class="accent">Fix.</span></h1>
+    <p class="hero-sub">Intelligent fault recognition for electrical machines — motors, transformers, generators, and appliances. Get instant AI-driven solutions.</p>
+    <div class="hero-btns">
+      <a href="diagnose.html" class="btn btn-primary">Start Diagnosis</a>
+      <a href="chat.html" class="btn btn-outline">Talk to AI</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">50+</span><span class="stat-label">Fault Types</span></div>
+      <div class="stat"><span class="stat-num">6</span><span class="stat-label">Device Categories</span></div>
+      <div class="stat"><span class="stat-num">AI</span><span class="stat-label">Powered Engine</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="machine-card">
+      <div class="pulse-ring"></div>
+      <div class="machine-icon">⚙</div>
+      <div class="fault-tags">
+        <span class="tag tag-red">Overheating</span>
+        <span class="tag tag-amber">Vibration</span>
+        <span class="tag tag-green">Diagnosed</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="devices-section">
+  <div class="container">
+    <h2 class="section-title">Supported Devices</h2>
+    <p class="section-sub">Select any device to begin a targeted diagnosis</p>
+    <div class="devices-grid">
+      <a href="diagnose.html?device=motor" class="device-card">
+        <div class="device-icon">🔧</div>
+        <h3>AC/DC Motors</h3>
+        <p>Induction, synchronous, brushed & brushless DC motors</p>
+        <span class="device-arrow">→</span>
+      </a>
+      <a href="diagnose.html?device=transformer" class="device-card">
+        <div class="device-icon">🔌</div>
+        <h3>Transformers</h3>
+        <p>Power & distribution transformers, step-up/down units</p>
+        <span class="device-arrow">→</span>
+      </a>
+      <a href="diagnose.html?device=generator" class="device-card">
+        <div class="device-icon">⚡</div>
+        <h3>Generators</h3>
+        <p>AC alternators, DC generators & standby power units</p>
+        <span class="device-arrow">→</span>
+      </a>
+      <a href="diagnose.html?device=appliance" class="device-card">
+        <div class="device-icon">🏠</div>
+        <h3>Home Appliances</h3>
+        <p>Fridges, washing machines, fans, ACs, microwaves</p>
+        <span class="device-arrow">→</span>
+      </a>
+      <a href="diagnose.html?device=industrial" class="device-card">
+        <div class="device-icon">🏭</div>
+        <h3>Industrial Equipment</h3>
+        <p>Compressors, pumps, conveyors & heavy machinery</p>
+        <span class="device-arrow">→</span>
+      </a>
+      <a href="diagnose.html?device=wiring" class="device-card">
+        <div class="device-icon">🔋</div>
+        <h3>Wiring & Circuits</h3>
+        <p>Short circuits, open circuits, earthing & insulation faults</p>
+        <span class="device-arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="how-section">
+  <div class="container">
+    <h2 class="section-title">How it works</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Select your device</h3>
+        <p>Pick the category of your electrical machine or appliance.</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>Describe symptoms</h3>
+        <p>Tick the symptoms you observe or enter sensor readings.</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Get AI diagnosis</h3>
+        <p>Our AI analyzes patterns and identifies the root cause.</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h3>Fix it</h3>
+        <p>Receive step-by-step repair instructions and safety tips.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container">
+    <h2>Ready to diagnose your machine?</h2>
+    <p>Use the AI chat for a conversational diagnosis or use the structured tool for detailed fault analysis.</p>
+    <div class="cta-btns">
+      <a href="diagnose.html" class="btn btn-primary">Structured Diagnosis</a>
+      <a href="chat.html" class="btn btn-outline">AI Chat Assistant</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p>⚡ ElectroFault AI — Final Year Project &nbsp;|&nbsp; Built with AI-powered diagnostics</p>
+  </div>
+</footer>
+<script src="/js/main.js"></script>
+</body>
+</html>
